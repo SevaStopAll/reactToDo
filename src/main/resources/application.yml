@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: reactor
+  
+  # R2DBC Database Configuration
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/postgres?schema=to_do
+    username: postgres
+    password: postgres
+    properties:
+      ssl: false
+      lock_timeout: 10s
+      statement_timeout: 30s
+      tcpKeepAlive: true
+    
+  # Enhanced Connection Pool Configuration
+  r2dbc-pool:
+    max-idle-time: 30m
+    max-life-time: 60m
+    max-acquire-time: 10s
+    max-create-connection-time: 10s
+    initial-size: 5
+    max-size: 20
+    validation-query: SELECT 1
+    pool-name: tasks-pool
+    registration-timeout: 10s
+    
+  # SQL Initialization
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      continue-on-error: false
+    
+  # Flyway for Database Migrations (if needed)
+  flyway:
+    enabled: false
+    url: jdbc:postgresql://localhost:5432/todo?schema=to_do
+    user: postgres
+    password: password
+    
+# Logging Configuration
+logging:
+  level:
+    org.springframework.r2dbc: DEBUG
+    io.r2dbc.postgresql: DEBUG
+    org.example: DEBUG
